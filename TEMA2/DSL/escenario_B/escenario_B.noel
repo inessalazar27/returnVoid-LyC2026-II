@@ -1,0 +1,75 @@
+// escenario b: mision de entrega con plan alternativo
+// lenguaje noel: actividad iii-a de ines
+
+navidad EntregaB!
+
+  // 1. umbrales de seguridad
+  carta ^bateria_min := 25 %!
+  carta ^despeje_min := 5 m!
+  carta ^destino_x := 120 m!
+  carta ^destino_y := 45 m!
+  carta ^altitud_obj := 30 m!
+  carta ^margen := 2 m!
+  ventisca := 3.5 m!
+
+  // 2. puntos de la mision
+  chimenea &destino := (120 m, 45 m, 30 m)!
+  chimenea &siguiente := (180 m, 90 m, 30 m)!
+  chimenea &espera := (0 m, 0 m, 20 m)!
+
+  // 3. carga util declarada antes de liberar
+  regalo "Bicicleta roja", 4.5 kg!
+
+  // 4. estado de los reintentos
+  carta intentos := 0!
+  carta ruta_ok := malo!
+
+  // 5. condiciones iniciales antes de despegar
+  si leer_bateria() >= ^bateria_min
+     y distancia_obstaculo() > ^despeje_min entonces
+    armar_motores!
+    despegar(^altitud_obj)!
+    mover_a(&destino)!
+
+    // 6. aproximacion con hasta 3 intentos
+    mientras intentos < 3 hacer
+      si leer_bateria() >= ^bateria_min
+         y distancia_obstaculo() > ventisca
+         y leer_x() >= ^destino_x - ^margen
+         y leer_x() <= ^destino_x + ^margen
+         y leer_y() >= ^destino_y - ^margen
+         y leer_y() <= ^destino_y + ^margen
+         y leer_altitud() >= ^altitud_obj - ^margen
+         y leer_altitud() <= ^altitud_obj + ^margen entonces
+        ruta_ok := bueno!
+        intentos := 3!
+      sino
+        intentos := intentos + 1!
+        descansar(1 s)!
+      fin_si
+    fin_mientras
+
+    // 7. entrega, siguiente punto y regreso
+    si ruta_ok entonces
+      liberar_carga()!
+      lista_santa("Regalo entregado", leer_altitud())!
+      mover_a(&siguiente)!
+      lista_santa("Punto siguiente alcanzado", leer_bateria())!
+      mover_a(polo_norte)!
+      aterrizar_seguro!
+    sino
+      // 8. condicion adversa persistente: plan alternativo
+      plan_elfo
+        lista_santa("Condicion adversa persistente", leer_bateria())!
+        mover_a(&espera)!
+        aterrizar_seguro!
+      fin_plan_elfo
+      cancelar_navidad!
+    fin_si
+  sino
+    // 9. no se despega si las condiciones no son seguras
+    lista_santa("Despegue cancelado por seguridad", leer_bateria())!
+    aterrizar_seguro!
+  fin_si
+
+fin_navidad
