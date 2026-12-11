@@ -57,7 +57,8 @@ fn contar_primos(limite: u64) -> u64 {
     total
 }
 
-/// memoria pico del proceso en MB (API de Windows).
+/// memoria pico del proceso en MB (Windows o Linux).
+#[cfg(target_os = "windows")]
 fn memoria_pico_mb() -> Option<f64> {
     use std::mem::{size_of, zeroed};
 
@@ -85,7 +86,7 @@ fn memoria_pico_mb() -> Option<f64> {
         ) -> i32;
     }
 
-    // SAFETY: se pasa un puntero valido a una estructura inicializada en cero
+    // se pasa un puntero valido a una estructura inicializada en cero
     unsafe {
         let mut contadores: ProcessMemoryCounters = zeroed();
         contadores.cb = size_of::<ProcessMemoryCounters>() as u32;
@@ -96,6 +97,26 @@ fn memoria_pico_mb() -> Option<f64> {
             None
         }
     }
+}
+
+/// memoria pico del proceso en MB leyendo /proc/self/status.
+#[cfg(target_os = "linux")]
+fn memoria_pico_mb() -> Option<f64> {
+    let estado = std::fs::read_to_string("/proc/self/status").ok()?;
+
+    for linea in estado.lines() {
+        if let Some(resto) = linea.strip_prefix("VmHWM:") {
+            let kb: f64 = resto.split_whitespace().next()?.parse().ok()?;
+            return Some(kb / 1024.0);
+        }
+    }
+
+    None
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "linux")))]
+fn memoria_pico_mb() -> Option<f64> {
+    None
 }
 
 fn main() {
