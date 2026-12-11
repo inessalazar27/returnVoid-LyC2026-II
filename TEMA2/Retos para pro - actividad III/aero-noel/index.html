@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>AERO-NOEL · Simulador 3D de dron navideño</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fira+Code&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="vg"></div>
+
+  <div id="ed" class="p">
+    <h1>AERO<span>-NOEL</span></h1>
+    <textarea id="src" spellcheck="false"></textarea>
+    <div class="b">
+      <button id="btn-run" class="g">▶ Ejecutar</button>
+      <button id="btn-stop" class="r">■ Detener</button>
+      <button id="btn-reset">↺ Reiniciar</button>
+      <button id="btn-camera"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg><span>Cámara</span></button>
+    </div>
+  </div>
+
+  <div id="hud" class="p">
+    <h2>Telemetría</h2>
+    <div id="bw"><i id="bb"></i></div>
+    <p><span>Batería</span><b id="bt"></b></p>
+    <p><span>Altitud</span><b id="al"></b></p>
+    <p><span>Obstáculo</span><b id="ds"></b></p>
+    <p><span>Posición</span><b id="ps"></b></p>
+    <p><span>Regalos</span><b id="gf"></b></p>
+    <p><span>Estado</span><b id="st"></b></p>
+  </div>
+
+  <div id="log" class="p"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
