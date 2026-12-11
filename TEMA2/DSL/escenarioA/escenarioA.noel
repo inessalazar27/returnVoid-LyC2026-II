@@ -1,48 +1,28 @@
-// Escenario A: Patrulla con evasion y bateria critica en NOEL
-navidad PatrullaSanta!
-  carta ^bateria_critica := 18 %!
-  carta ^obstaculo_seguro := 3.5 m!
-  ventisca := 3.5 m!
-  carta mision_activa := bueno!
-  carta alt_evasion := 10.0 m!
-  carta pos_x := 0 m!
-  carta pos_y := 0 m!
-  carta alt_actual := 0 m!
-  carta dist_obs := 0 m!
-  carta bat_actual := 100 %!
+// ESCENARIO A: patrulla, evasion y bateria critica
+navidad PatrullaNoel!
+  carta alt := 5 m!
+  carta x := 0 m!
+  carta activa := bueno!
 
   armar_motores!
-  despegar(25 m)!
+  despegar(5 m)!
 
-  mientras mision_activa == bueno hacer
-    bat_actual := leer_bateria()!
-    dist_obs := distancia_obstaculo()!
-
-    si bat_actual < ^bateria_critica entonces
-      lista_santa("Bateria critica detectada; abortando patrulla", bat_actual)!
-      mision_activa := malo!
+  mientras activa hacer
+    si leer_bateria() < 18 % entonces
+      lista_santa("BATERIA CRITICA: retorno a base (RTL)", leer_bateria())!
       activar_retorno_base()!
       mover_a(polo_norte)!
       aterrizar_seguro!
-      cancelar_navidad!
-    sino_si dist_obs < ^obstaculo_seguro entonces
-      lista_santa("Obstaculo cercano; suspendiendo avance y ascendiendo", dist_obs)!
-      pos_x := leer_x()!
-      pos_y := leer_y()!
-      alt_actual := leer_altitud()!
-      mover_a(pos_x, pos_y, alt_actual + alt_evasion)!
-      descansar(1 s)!
-      dist_obs := distancia_obstaculo()!
-      lista_santa("Reevaluacion tras evasion", dist_obs)!
+      activa := malo!
+    sino_si distancia_obstaculo() < 3.5 m entonces
+      lista_santa("Obstaculo detectado: evasion", distancia_obstaculo())!
+      alt := alt + 4 m!
+      mover_a(x, 0 m, alt)!
     sino
-      pos_x := leer_x()!
-      pos_y := leer_y()!
-      alt_actual := leer_altitud()!
-      mover_a(pos_x + 15 m, pos_y, alt_actual)!
-      descansar(2 s)!
+      x := x + 3 m!
+      mover_a(x, 0 m, alt)!
     fin_si
   fin_mientras
 
-  mover_a(polo_norte)!
-  aterrizar_seguro!
+  lista_santa("Mision finalizada con seguridad")!
 fin_navidad
