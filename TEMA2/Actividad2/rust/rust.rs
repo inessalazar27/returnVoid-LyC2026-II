@@ -12,18 +12,18 @@
 use std::hint::black_box;
 use std::time::{Duration, Instant};
 
-/// Limite superior del conteo
+/// limite del conteo
 const N: u64 = 2_000_000;
 
-/// Numero correcto de primos hasta N
+/// numero correcto
 const ESPERADO: u64 = 148_933;
 
-/// Cantidad de corridas
+/// cantidad de corridas
 const CORRIDAS: usize = 10;
 
-/// Determina si n es primo por division de prueba.
+/// determina si n es primo por division de prueba.
 ///
-/// Revisa el 2 aparte y luego solo los divisores impares desde 3 hasta
+/// revisa el 2 aparte y luego solo los divisores impares desde 3 hasta
 /// la raiz cuadrada de `n`. Es un bucle escalar puro, igual en los cuatro
 /// lenguajes del benchmark.
 fn es_primo(n: u64) -> bool {
@@ -44,7 +44,7 @@ fn es_primo(n: u64) -> bool {
     true
 }
 
-/// Cuenta cuantos primos hay entre 2 y el limite
+/// cuenta cuantos primos hay entre 2 y el limite
 fn contar_primos(limite: u64) -> u64 {
     let mut total = 0;
     let mut n = 2;
@@ -57,7 +57,8 @@ fn contar_primos(limite: u64) -> u64 {
     total
 }
 
-/// Memoria pico del proceso en MB (API de Windows).
+/// memoria pico del proceso en MB (Windows o Linux).
+#[cfg(target_os = "windows")]
 fn memoria_pico_mb() -> Option<f64> {
     use std::mem::{size_of, zeroed};
 
@@ -85,8 +86,7 @@ fn memoria_pico_mb() -> Option<f64> {
         ) -> i32;
     }
 
-    // SAFETY: se pasa un puntero valido a una estructura inicializada en cero
-    // con su campo `cb` correctamente dimensionado, como exige la API.
+    // se pasa un puntero valido a una estructura inicializada en cero
     unsafe {
         let mut contadores: ProcessMemoryCounters = zeroed();
         contadores.cb = size_of::<ProcessMemoryCounters>() as u32;
@@ -97,6 +97,26 @@ fn memoria_pico_mb() -> Option<f64> {
             None
         }
     }
+}
+
+/// memoria pico del proceso en MB leyendo /proc/self/status.
+#[cfg(target_os = "linux")]
+fn memoria_pico_mb() -> Option<f64> {
+    let estado = std::fs::read_to_string("/proc/self/status").ok()?;
+
+    for linea in estado.lines() {
+        if let Some(resto) = linea.strip_prefix("VmHWM:") {
+            let kb: f64 = resto.split_whitespace().next()?.parse().ok()?;
+            return Some(kb / 1024.0);
+        }
+    }
+
+    None
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "linux")))]
+fn memoria_pico_mb() -> Option<f64> {
+    None
 }
 
 fn main() {

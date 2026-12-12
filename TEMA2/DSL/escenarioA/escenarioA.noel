@@ -1,0 +1,28 @@
+// ESCENARIO A: patrulla, evasion y bateria critica
+navidad PatrullaNoel!
+  carta alt := 5 m!
+  carta x := 0 m!
+  carta activa := bueno!
+
+  armar_motores!
+  despegar(5 m)!
+
+  mientras activa hacer
+    si leer_bateria() < 18 % entonces
+      lista_santa("BATERIA CRITICA: retorno a base (RTL)", leer_bateria())!
+      activar_retorno_base()!
+      mover_a(polo_norte)!
+      aterrizar_seguro!
+      activa := malo!
+    sino_si distancia_obstaculo() < 3.5 m entonces
+      lista_santa("Obstaculo detectado: evasion", distancia_obstaculo())!
+      alt := alt + 4 m!
+      mover_a(x, 0 m, alt)!
+    sino
+      x := x + 3 m!
+      mover_a(x, 0 m, alt)!
+    fin_si
+  fin_mientras
+
+  lista_santa("Mision finalizada con seguridad")!
+fin_navidad
