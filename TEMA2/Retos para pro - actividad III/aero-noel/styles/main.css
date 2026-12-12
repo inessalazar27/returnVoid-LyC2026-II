@@ -34,6 +34,10 @@ textarea:focus{outline:none;border-color:var(--term-border-bright);box-shadow:in
 #src::-webkit-scrollbar-thumb,#log::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--term-border-bright),var(--term-scroll-thumb));border:2px solid var(--term-scroll-track);border-radius:8px}
 #src::-webkit-scrollbar-thumb:hover,#log::-webkit-scrollbar-thumb:hover{background:var(--term-fg-dim)}
 .b{display:flex;gap:6px;flex-wrap:wrap}
+#bat-row{display:flex;align-items:center;gap:8px;font:600 12px 'Fira Code',monospace;color:var(--term-fg-dim)}
+#bat-row label{flex:none;opacity:.8}
+#bat-range{flex:1;min-width:0;accent-color:var(--term-fg-dim);cursor:pointer}
+#bat-val{flex:none;min-width:52px;text-align:right;color:var(--term-fg);text-shadow:0 0 8px rgba(61,220,132,.18)}
 button{border:0;border-radius:8px;padding:8px 11px;font-weight:600;cursor:pointer;color:#b8ffd2;background:linear-gradient(180deg,#0b2015,#07160e);box-shadow:inset 0 0 0 1px var(--term-border),inset 0 1px 0 rgba(125,255,176,.08);text-shadow:0 0 8px rgba(61,220,132,.18);transition:color .18s,box-shadow .18s,background .18s,transform .18s}
 button:hover{color:#eafff3;box-shadow:inset 0 0 0 1px var(--term-border-bright),0 0 14px var(--term-glow-strong),0 0 28px rgba(61,220,132,.12)}
 button:active{transform:translateY(1px)}

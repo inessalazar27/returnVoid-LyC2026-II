@@ -14,6 +14,11 @@
   <div id="ed" class="p">
     <h1>AERO<span>-NOEL</span></h1>
     <textarea id="src" spellcheck="false"></textarea>
+    <div id="bat-row">
+      <label for="bat-range">Batería inicial</label>
+      <input id="bat-range" type="range" min="1" max="100" step="1" value="100">
+      <output id="bat-val" for="bat-range">100 %</output>
+    </div>
     <div class="b">
       <button id="btn-run" class="g">▶ Ejecutar</button>
       <button id="btn-stop" class="r">■ Detener</button>

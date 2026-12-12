@@ -6,26 +6,35 @@
  */
 
 export const EXAMPLES = {
-  A: `// ESCENARIO A: patrulla, evasion y bateria critica
+  A: `// ESCENARIO A: patrulla acotada, evasion y bateria critica
 navidad PatrullaNoel!
 carta ^bateria_min := 18 %!
 ventisca := 3.5 m!
 carta alt := 5 m!
+carta techo := 9 m!
 carta x := 0 m!
+carta avance := 3 m!
+carta tope := 30 m!
+carta dir := 1!
 carta activa := bueno!
 armar_motores!
 despegar(5 m)!
 mientras activa hacer
   si leer_bateria() < ^bateria_min entonces
-    lista_santa("Bateria critica: retorno a base")!
+    lista_santa("Bateria critica: retorno a base", leer_bateria())!
     activar_retorno_base()!
     activa := malo!
   sino_si distancia_obstaculo() < ventisca entonces
-    lista_santa("Obstaculo cercano: evasion")!
-    alt := alt + 4 m!
+    lista_santa("Obstaculo cercano: ascenso compensatorio", leer_altitud())!
+    alt := techo!
     mover_a(x, 0 m, alt)!
   sino
-    x := x + 3 m!
+    si x >= tope entonces
+      dir := -1!
+    sino_si x <= 0 m entonces
+      dir := 1!
+    fin_si
+    x := x + avance * dir!
     mover_a(x, 0 m, alt)!
   fin_si
 fin_mientras

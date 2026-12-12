@@ -4,6 +4,7 @@ import {
   COLORS,
   TREE_LAYERS,
 } from '../../config.js';
+import { registerObstacle } from '../../sim/world-data.js';
 import {
   addToScene,
   jitterGeometry,
@@ -19,7 +20,7 @@ import {
  *   glowTexture: THREE.CanvasTexture,
  * }} context
  * @returns {{
- *   tree: (x: number, y: number, scale?: number) => THREE.Group,
+ *   tree: (x: number, y: number, scale?: number, solid?: boolean) => THREE.Group,
  *   snapshotBulbCounts: () => number[],
  *   restoreBulbCounts: (counts: number[]) => void,
  *   buildLightInstances: () => THREE.MeshBasicMaterial[],
@@ -60,7 +61,7 @@ export function createTreeSystem({ scene, rnd, glowTexture }) {
 
   let lightMaterials = [];
 
-  const tree = (x, y, scale = 1) => {
+  const tree = (x, y, scale = 1, solid = false) => {
     const group = new THREE.Group();
     const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
     trunk.position.y = 0.7;
@@ -98,6 +99,11 @@ export function createTreeSystem({ scene, rnd, glowTexture }) {
 
     group.rotation.y = (x * 7.3 + y * 3.1) % 6.28;
     group.scale.setScalar(scale);
+
+    if (solid) {
+      registerObstacle(x, y, 1.7 * scale, 7.0 * scale);
+    }
+
     return addToScene(scene, group, x, 0, y);
   };
 
