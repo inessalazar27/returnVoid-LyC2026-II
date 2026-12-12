@@ -118,17 +118,17 @@ registerObstacle(42, 0, 2, 8.4);
 for (let i = 0; i < 40; i++) {
   const angle = rnd() * 2 * Math.PI;
   const radius = 50 + rnd() * 90;
-  treeSystem.tree(Math.cos(angle) * radius, Math.sin(angle) * radius, 0.9 + rnd() * 0.9);
+  treeSystem.tree(Math.cos(angle) * radius, Math.sin(angle) * radius, 0.9 + rnd() * 0.9, true);
 }
 
-treeSystem.tree(-14, -26, 1);
-treeSystem.tree(-26, 10, 1.1);
-treeSystem.tree(14, -30, 1);
+treeSystem.tree(-14, -26, 1, true);
+treeSystem.tree(-26, 10, 1.1, true);
+treeSystem.tree(14, -30, 1, true);
 
 for (let i = 0; i < 45; i++) {
   const angle = rnd() * 2 * Math.PI;
   const radius = 105 + rnd() * 105;
-  treeSystem.tree(Math.cos(angle) * radius, Math.sin(angle) * radius, 1 + rnd() * 1.2);
+  treeSystem.tree(Math.cos(angle) * radius, Math.sin(angle) * radius, 1 + rnd() * 1.2, true);
 }
 
 houseSystem.buildPaths();
@@ -193,8 +193,10 @@ const resetWorld = () => {
 };
 
 const loadScenario = (key) => {
+  const initial = key === 'A' ? BATTERY.INITIAL_A : BATTERY.INITIAL_B;
   editor.setSource(EXAMPLES[key]);
-  setInitialBattery(key === 'A' ? BATTERY.INITIAL_A : BATTERY.INITIAL_B);
+  editor.setBattery(initial);
+  setInitialBattery(initial);
   resetWorld();
   emit('log', {
     message: `Escenario ${key} cargado. Presiona Ejecutar.`,
@@ -328,6 +330,11 @@ editor = createEditor({
   onStop: () => stopProgram(false),
   onReset: resetWorld,
   onToggleCamera: cameraController.toggleFollow,
+  onBatteryChange: (value) => {
+    setInitialBattery(value);
+    resetWorld();
+    emit('log', { message: `Batería inicial: ${value} %`, className: '' });
+  },
 });
 
 editor.setSource(EXAMPLES.MIN);
